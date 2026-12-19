@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'shader_preset.freezed.dart';
 part 'shader_preset.g.dart';
 
-enum ShaderPresetType { none, nvscaler, artcnn, anime4k, custom }
+enum ShaderPresetType { none, nvscaler, artcnn, anime4k, crt, custom }
 
 /// ArtCNN real-time model sizes.
 enum ArtCNNModel {
@@ -137,6 +137,22 @@ class ShaderPreset {
     nvscalerConfig: NVScalerConfig(),
   );
 
+  /// CRT scanline shader (Timothy Lottes port from mpv-retro-shaders), bundled as an asset.
+  static const crtLottes = ShaderPreset(
+    id: 'crt_lottes',
+    name: 'CRT Lottes',
+    type: ShaderPresetType.crt,
+    fileName: 'crt/crt-lottes.glsl',
+  );
+
+  /// Same CRT shader without the bloom pass; much lighter on weak GPUs (e.g. Fire TV sticks).
+  static const crtLottesLight = ShaderPreset(
+    id: 'crt_lottes_light',
+    name: 'CRT Lottes Light',
+    type: ShaderPresetType.crt,
+    fileName: 'crt/crt-lottes-light.glsl',
+  );
+
   static ShaderPreset artcnnPreset(ArtCNNModel model, ArtCNNVariant variant) => ShaderPreset(
     id: 'artcnn_${model.name}_${variant.slug}',
     name: variant == ArtCNNVariant.neutral ? 'ArtCNN ${model.label}' : 'ArtCNN ${model.label} ${variant.label}',
@@ -162,6 +178,8 @@ class ShaderPreset {
   static final List<ShaderPreset> _builtInPresets = List.unmodifiable([
     none,
     nvscalerDefault,
+    crtLottesLight,
+    crtLottes,
     artcnnPreset(ArtCNNModel.c4f16, ArtCNNVariant.neutral),
     artcnnPreset(ArtCNNModel.c4f16, ArtCNNVariant.denoise),
     artcnnPreset(ArtCNNModel.c4f16, ArtCNNVariant.denoiseSharpen),

@@ -1491,6 +1491,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
         if (config == null) return preset.name;
         return 'Anime4K ${_anime4kQualityLabel(config.quality)} ${config.mode.label}';
       case ShaderPresetType.nvscaler:
+      case ShaderPresetType.crt:
       case ShaderPresetType.custom:
         return preset.name;
     }
@@ -1515,6 +1516,8 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
           return '$quality - ${t.shaders.mode} $mode';
         }
         return null;
+      case ShaderPresetType.crt:
+        return preset.id == 'crt_lottes_light' ? 'CRT scanlines (light, no bloom)' : 'CRT scanlines with bloom';
       case ShaderPresetType.custom:
         return t.shaders.customShaderDescription;
     }

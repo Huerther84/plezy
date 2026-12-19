@@ -277,6 +277,12 @@ class ShaderAssetLoader {
       case ShaderPresetType.anime4k:
         if (preset.anime4kConfig == null) return [];
         return getAnime4KShaders(preset.anime4kConfig!);
+      case ShaderPresetType.crt:
+        final assetKey = preset.fileName;
+        if (assetKey == null) return [];
+        final crtPath = await _extractShader(assetKey);
+        if (crtPath == null) return [];
+        return [crtPath];
       case ShaderPresetType.custom:
         final fileName = preset.fileName;
         if (fileName == null) return [];
