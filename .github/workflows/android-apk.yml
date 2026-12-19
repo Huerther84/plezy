@@ -27,7 +27,19 @@ jobs:
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile --no-example
 
-      - name: Build APKs (no release key, falls back to debug signing)
+      - name: Create throwaway signing key
+        run: |
+          keytool -genkeypair -keystore android/app/upload-keystore.jks -storetype JKS \
+            -keyalg RSA -keysize 2048 -validity 10000 -alias key \
+            -storepass localbuild123 -keypass localbuild123 -dname "CN=Local Build"
+          cat > android/key.properties << EOF
+          storePassword=localbuild123
+          keyPassword=localbuild123
+          keyAlias=key
+          storeFile=upload-keystore.jks
+          EOF
+
+      - name: Build APKs
         run: flutter build apk --release --split-per-abi
 
       - name: Upload APKs
