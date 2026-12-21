@@ -1517,7 +1517,12 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
         }
         return null;
       case ShaderPresetType.crt:
-        return preset.id == 'crt_lottes_light' ? 'CRT scanlines (light, no bloom)' : 'CRT scanlines with bloom';
+        return switch (preset.id) {
+          'crt_lottes_light' => 'CRT scanlines, curved screen',
+          'crt_lottes_light_flat' => 'CRT scanlines, flat screen',
+          'crt_aperture' => 'CRT scanlines with aperture mask and glow',
+          _ => 'CRT scanlines',
+        };
       case ShaderPresetType.custom:
         return t.shaders.customShaderDescription;
     }

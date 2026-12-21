@@ -137,20 +137,29 @@ class ShaderPreset {
     nvscalerConfig: NVScalerConfig(),
   );
 
-  /// CRT scanline shader (Timothy Lottes port from mpv-retro-shaders), bundled as an asset.
-  static const crtLottes = ShaderPreset(
-    id: 'crt_lottes',
-    name: 'CRT Lottes',
-    type: ShaderPresetType.crt,
-    fileName: 'crt/crt-lottes.glsl',
-  );
-
-  /// Same CRT shader without the bloom pass; much lighter on weak GPUs (e.g. Fire TV sticks).
+  /// CRT scanline shader (Timothy Lottes port from mpv-retro-shaders) without the bloom pass,
+  /// light enough for weak GPUs (e.g. Fire TV sticks). Keeps the curved tube look.
   static const crtLottesLight = ShaderPreset(
     id: 'crt_lottes_light',
     name: 'CRT Lottes Light',
     type: ShaderPresetType.crt,
     fileName: 'crt/crt-lottes-light.glsl',
+  );
+
+  /// Same as [crtLottesLight] but without the screen curvature (flat picture).
+  static const crtLottesLightFlat = ShaderPreset(
+    id: 'crt_lottes_light_flat',
+    name: 'CRT Lottes Light (flat)',
+    type: ShaderPresetType.crt,
+    fileName: 'crt/crt-lottes-light-flat.glsl',
+  );
+
+  /// CRT Aperture (mpv-retro-shaders): scanlines, aperture mask and glow, no curvature.
+  static const crtAperture = ShaderPreset(
+    id: 'crt_aperture',
+    name: 'CRT Aperture',
+    type: ShaderPresetType.crt,
+    fileName: 'crt/crt-aperture.glsl',
   );
 
   static ShaderPreset artcnnPreset(ArtCNNModel model, ArtCNNVariant variant) => ShaderPreset(
@@ -179,7 +188,8 @@ class ShaderPreset {
     none,
     nvscalerDefault,
     crtLottesLight,
-    crtLottes,
+    crtLottesLightFlat,
+    crtAperture,
     artcnnPreset(ArtCNNModel.c4f16, ArtCNNVariant.neutral),
     artcnnPreset(ArtCNNModel.c4f16, ArtCNNVariant.denoise),
     artcnnPreset(ArtCNNModel.c4f16, ArtCNNVariant.denoiseSharpen),

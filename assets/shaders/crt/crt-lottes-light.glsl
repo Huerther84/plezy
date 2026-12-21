@@ -226,7 +226,7 @@ vec4 hook() {
 	vec2 pos = bend_screen(MAIN_pos);
 	vec3 color = tri(pos);
 
-	// color += bloom(pos) * BLOOM_AMOUNT; // disabled in Light variant
+	// color += bloom(pos) * BLOOM_AMOUNT; // disabled in the Light variants
 
 	#if SHADOW_MASK != 0
 	color *= mask(floor(MAIN_pos * target_size) + vec2(0.5, 0.5));
