@@ -232,6 +232,6 @@ vec4 hook() {
 	color *= mask(floor(MAIN_pos * target_size) + vec2(0.5, 0.5));
 	#endif
 
-	uint in_bounds = uint(0.0 <= pos.x && pos.x <= 1.0 && 0.0 <= pos.y && pos.y <= 1.0);
-	return in_bounds * delinearize(vec4(color, 1.0));
+	float in_bounds = float(0.0 <= pos.x && pos.x <= 1.0 && 0.0 <= pos.y && pos.y <= 1.0);
+	return delinearize(vec4(color, 1.0)) * in_bounds;
 }
